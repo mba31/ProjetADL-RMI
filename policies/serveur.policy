@@ -1,0 +1,9 @@
+// Politique de sécurité du SERVEUR (question 2 + partie 4).
+grant {
+    // registre RMI (1099), objets exportés (ports anonymes), connexions des clients et callbacks
+    permission java.net.SocketPermission "*:1024-65535", "connect,accept,listen,resolve";
+    // téléchargement de code : lecture des classes du codebase client (URL file: sur le NFS)
+    permission java.io.FilePermission "<<ALL FILES>>", "read";
+    // lecture de la propriété -Dcabinet.seuils, etc.
+    permission java.util.PropertyPermission "*", "read";
+};

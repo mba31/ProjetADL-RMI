@@ -1,0 +1,6 @@
+// Politique de sécurité du CLIENT (question 2).
+grant {
+    // connexion au registre / au cabinet, et réception des callbacks d'alerte
+    permission java.net.SocketPermission "*:1024-65535", "connect,accept,listen,resolve";
+    permission java.util.PropertyPermission "*", "read";
+};
